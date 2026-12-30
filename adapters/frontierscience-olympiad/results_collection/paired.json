@@ -1,0 +1,72 @@
+{
+  "harbor": {
+    "high": 0.8,
+    "low": 0.74,
+    "mean": 0.7633333333333333,
+    "sem": 0.018559214542766756
+  },
+  "inspect": {
+    "high": 0.77,
+    "low": 0.77,
+    "mean": 0.77,
+    "sem": 0.0
+  },
+  "pairs": [
+    {
+      "harbor": 0.75,
+      "harbor_graded_exceptions": {
+        "fso-chemistry-2b54cb836515ae2c": "OutputTokenExceededError"
+      },
+      "harbor_only": [
+        "fso-biology-fdd1a041fbe4e1d0",
+        "fso-chemistry-226fc16132283b71",
+        "fso-chemistry-8f4a90c7d78d8cb7"
+      ],
+      "inspect": 0.77,
+      "inspect_only": [
+        "fso-biology-45d1745525e63d05",
+        "fso-biology-f829fbe22684431b",
+        "fso-chemistry-aa3e9f18cac0b27b",
+        "fso-physics-ab6c6ff99a817789",
+        "fso-physics-c3db9ac2abfd11ea"
+      ]
+    },
+    {
+      "harbor": 0.8,
+      "harbor_graded_exceptions": {},
+      "harbor_only": [
+        "fso-biology-218724531548c3e0",
+        "fso-biology-f829fbe22684431b",
+        "fso-biology-fdd1a041fbe4e1d0",
+        "fso-biology-fedff3f01f4bf6e2",
+        "fso-chemistry-69fc28c6eaf30bc8",
+        "fso-physics-ab4f3b6dabd41f5e"
+      ],
+      "inspect": 0.77,
+      "inspect_only": [
+        "fso-biology-45d1745525e63d05",
+        "fso-chemistry-aa3e9f18cac0b27b",
+        "fso-physics-d12f2bd8a127bdf1"
+      ]
+    },
+    {
+      "harbor": 0.74,
+      "harbor_graded_exceptions": {},
+      "harbor_only": [
+        "fso-chemistry-0c3369e740ddcaf0",
+        "fso-physics-6039739d9410114a",
+        "fso-physics-ab4f3b6dabd41f5e"
+      ],
+      "inspect": 0.77,
+      "inspect_only": [
+        "fso-biology-fedff3f01f4bf6e2",
+        "fso-chemistry-69fc28c6eaf30bc8",
+        "fso-chemistry-8f4a90c7d78d8cb7",
+        "fso-chemistry-dd95c825717d2eef",
+        "fso-physics-ab6c6ff99a817789",
+        "fso-physics-c3db9ac2abfd11ea"
+      ]
+    }
+  ],
+  "ranges_overlap": true
+}

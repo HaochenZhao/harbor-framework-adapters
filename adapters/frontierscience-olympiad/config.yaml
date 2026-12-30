@@ -1,0 +1,15 @@
+adapter: frontierscience-olympiad
+source_revision: 25ed67db7da8f4591484e764008ff585544f5a30
+split: olympiad
+agent: claude-code@2.1.352
+model: deepseek-ai/DeepSeek-V4.1-Flash-1214
+served_model: deepseek-flash
+judge: undisclosed
+harbor: "0.29.0"
+inspect_ai: "0.3.298"
+openai_sdk: "3.76.1"
+runs_per_arm: 3
+tasks_per_run: 100
+concurrency_per_arm: 32
+solver_timeout_seconds: 3600
+verifier_mode: separate
