@@ -100,8 +100,7 @@ _ORACLE_SUFFIX_RE = re.compile(r"(.+-[0-9a-f]{8})-\d+")
 # AgentSetupTimeoutError (not graded, rerun).
 SETUP_TIMEOUT_SEC = 360
 
-# Reads that fail after the agent ran must not raise: a raised error makes
-# Inspect rerun the agent, while Harbor grades the trial it has.
+# Optional artifacts are best-effort. An unreadable submission cannot be graded.
 _READ_ERRORS = (
     FileNotFoundError,
     IsADirectoryError,
@@ -181,6 +180,18 @@ def oracle_task_id(task_id: str) -> str:
     """The oracle file name for a task: a repeated row uses the first row's answer."""
     match = _ORACLE_SUFFIX_RE.fullmatch(task_id)
     return match.group(1) if match else task_id
+
+
+async def _read_answer() -> str:
+    """Only an absent submission can be treated as empty on read failure."""
+    try:
+        data = await sandbox().read_file(ANSWER_PATH, text=False)
+    except FileNotFoundError:
+        return ""
+    except Exception as exc:
+        detail = f"{ANSWER_PATH}: {type(exc).__name__}: {exc}"
+        raise AgentInfraError("AnswerReadError", detail) from exc
+    return _decode_answer(data)
 
 
 async def _read_bytes(path: str, errors: list[str]) -> bytes | None:
@@ -331,7 +342,7 @@ def harbor_claude_code(
                     if needs_rerun(error_name):
                         raise AgentInfraError(error_name, f"task {task_id}")
 
-        answer = _decode_answer(await _read_bytes(ANSWER_PATH, errors))
+        answer = await _read_answer()
         stream = await _save_artifacts(out_dir, answer, errors)
         agent["served_models"] = parse_served_models(stream)
         (out_dir / "agent.json").write_text(

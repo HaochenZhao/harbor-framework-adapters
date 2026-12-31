@@ -26,6 +26,7 @@ The second build argument is optional. Without it, the builder downloads the 85 
 ## Reproduce and verify
 
 ```bash
+python parity/test_answer.py
 python parity/test_report.py
 python parity/test_judge.py
 parity/run.sh full prepare
